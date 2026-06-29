@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "animated-text-cover"
+version = "0.1.0"
+description = "Generate transparent animated text overlays for vertical videos."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "manim>=0.18",
+  "PySide6>=6.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+animated-text-cover = "animated_text_cover.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+animated_text_cover = ["assets/*.svg"]
